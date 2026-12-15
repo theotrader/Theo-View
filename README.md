@@ -7,7 +7,7 @@ replay, alerts and a live **market screener** – running entirely on your own c
 > Free for personal / non-commercial use (PolyForm Noncommercial 1.0.0). Not financial advice – see [DISCLAIMER.md](DISCLAIMER.md).
 > Not affiliated with TradingView, MetaQuotes or any broker.
 
-![Chart with indicators](docs/chart.png)
+![Chart with indicators](chart.png)
 
 ## Features
 - Candles, bars, line, area, Heikin Ashi; timeframes M1 … MN1 (incl. weekly and monthly); zoom, pan, price/time scales
@@ -21,12 +21,12 @@ replay, alerts and a live **market screener** – running entirely on your own c
 - Linked crosshair across all panes, countdown to candle close, symbol search by typing
 - Loads up to tens of thousands of candles and fetches older history when you scroll left
 
-![Screener](docs/screener.png)
+![Screener](screener.png)
 
 ## Privacy and safety
 - The local server listens on **127.0.0.1 only** and requires a random per-session token.
 - **Read-only**: no trading functions are used. No passwords, account numbers or login details are requested, stored or sent.
-- No telemetry, no accounts, no analytics. The chart library is included in `vendor/`, so the page loads nothing from
+- No telemetry, no accounts, no analytics. The chart library is included in this repository, so the page loads nothing from
   third-party servers.
 
 ## Requirements

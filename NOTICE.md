@@ -3,9 +3,9 @@
 Theo View includes the following third-party component:
 
 ## TradingView Lightweight Charts™ v4.2.0
-- Files: `vendor/lightweight-charts.standalone.production.js`, `vendor/LICENSE-lightweight-charts.txt`
+- Files: `lightweight-charts.standalone.production.js`, `THIRD-PARTY-LICENSE.txt`
 - Copyright (c) 2024 TradingView, Inc.
-- Licensed under the Apache License 2.0 (full text in `vendor/LICENSE-lightweight-charts.txt`).
+- Licensed under the Apache License 2.0 (full text in `THIRD-PARTY-LICENSE.txt`).
 - Project page: https://www.tradingview.com/lightweight-charts/
 - As asked by the licence, the app shows a visible attribution link ("Charts: Lightweight Charts by TradingView")
   in its status bar. Please keep it in any copy or fork.

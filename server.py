@@ -385,8 +385,8 @@ class H(BaseHTTPRequestHandler):
             return (403, {"error": "forbidden host"}, None)
         u = urlparse(self.path)
         q = parse_qs(u.query)
-        if u.path == "/vendor/lightweight-charts.standalone.production.js":
-            with open(os.path.join(HERE, "vendor", "lightweight-charts.standalone.production.js"), "r", encoding="utf-8") as f:
+        if u.path == "/lightweight-charts.standalone.production.js":
+            with open(os.path.join(HERE, "lightweight-charts.standalone.production.js"), "r", encoding="utf-8") as f:
                 return (200, f.read(), "application/javascript; charset=utf-8")
         if u.path in ("/", "/index.html"):
             with open(os.path.join(HERE, "index.html"), "r", encoding="utf-8") as f:
