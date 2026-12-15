@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+calendar.json
+news-cache.json
+.venv/
+*.log
