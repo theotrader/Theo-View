@@ -29,20 +29,30 @@ tekentools, 26 ingebouwde indicatoren, een script-editor, meerdere grafieken naa
 - **Alleen-lezen**: er worden geen handelsfuncties gebruikt. Er worden geen wachtwoorden of rekeningnummers gevraagd of bewaard.
 - Geen telemetrie, geen accounts, geen analytics. De grafiekbibliotheek zit in deze repo, dus de pagina laadt niets van derden.
 
-## Wat je nodig hebt
-- Windows 10/11, **Python 3.9 t/m 3.14 (64-bit)**, bij voorkeur **3.12**, en de **MetaTrader 5**-terminal, ingelogd bij je broker.
-- Python 3.15 of een 32-bit versie werkt **niet** met het MetaTrader5-pakket. Heb je meerdere versies, dan kiest `start-theo-view.bat` zelf een geschikte.
+## Probeer eerst de demo (zonder installatie)
+Open de **[live demo](https://theotrader.github.io/theo-view/)** in je browser. Die draait op nagemaakte data en laat dus de grafieken,
+tekentools, indicatoren en script-editor zien, maar niet je eigen MetaTrader-koersen en niet de screener.
 
-## Snel starten
-1. Installeer Python 3.12 (64-bit) van https://www.python.org/downloads/ en vink *Add python.exe to PATH* aan.
-   Gebruik niet de Microsoft Store-versie. (Staat er een `python3.exe` in WindowsApps die niets doet? Dat is alleen een snelkoppeling naar de Store.)
-2. Download deze repo als zip (Code, dan Download ZIP) en pak hem uit in **één lege map**.
-3. Open MetaTrader 5 en log in.
-4. Dubbelklik op **`start-theo-view.bat`**. De eerste keer installeert hij zelf de benodigde onderdelen. Je browser opent Theo View.
-   Laat het zwarte venster open zolang je het gebruikt; sluit het om te stoppen.
+## Installeren met je eigen MetaTrader 5 (stap voor stap)
+Je hebt nodig: **Windows 10/11**, de **MetaTrader 5**-terminal en **Python**. Je hebt **geen** GitHub-account nodig en je hoeft zelf geen `pip`
+of `requirements.txt` te draaien: het startscript installeert wat het nodig heeft.
 
-Is MetaTrader 5 nog niet open? Dan toont Theo View demo-data en schakelt het zelf over zodra MetaTrader klaar is.
-Zonder MetaTrader kun je de [live demo](https://theotrader.github.io/theo-view/) proberen.
+1. **Downloaden.** Klik op deze pagina op de groene knop **Code** (rechtsboven) → **Download ZIP**. Een account is niet nodig.
+2. **Uitpakken.** Open je map Downloads, rechtsklik op de zip → **Alles uitpakken…** → kies een map zoals Documenten. Draai niets vanuit de zip zelf en houd alle bestanden bij elkaar in die ene map.
+3. **Python.** Ga naar https://www.python.org/downloads/, download **Python 3.12** (*Windows installer (64-bit)*) en start hem. **Vink "Add python.exe to PATH" aan voordat je op Install Now klikt.**
+   Heb je al Python 3.9 t/m 3.14 (64-bit)? Dan is dat goed, vervangen hoeft niet. Python 3.15 of een 32-bit versie werkt niet met het MetaTrader5-pakket; staan er meerdere versies op je computer, dan kiest het startscript zelf een geschikte. Gebruik niet de Microsoft Store-versie.
+4. **MetaTrader 5.** Installeer hem via je broker of MetaQuotes en log in. Een **demo-account** is een veilige eerste keuze. Wacht tot de koersen lopen, laat de terminal **open** staan zolang je Theo View gebruikt en zet de symbolen die je wilt zien in Market Watch (Theo View kan ze ook zelf toevoegen).
+5. **Starten.** Dubbelklik in de uitgepakte map op **`start-theo-view.bat`**. Windows SmartScreen kan waarschuwen over het bestand: klik op **Meer informatie → Toch uitvoeren** (het bestand is gewone tekst; je kunt het in Kladblok openen om het te lezen). De eerste start duurt langer omdat hij twee kleine pakketten installeert. Laat het zwarte venster open; je browser opent vanzelf, en doet hij dat niet, kopieer dan het adres uit het zwarte venster naar je browser.
+
+### Hoe zie je dat het werkt?
+Je ziet een grafiek en een watchlist, er staat **geen "DEMO DATA"-label**, de koersen bewegen zolang de markt open is, en de prijs klopt met die in MetaTrader 5. In het weekend staan de koersen stil; dat is normaal.
+
+### Problemen?
+- **"Er is geen geschikte Python gevonden":** installeer Python 3.12 (64-bit) zoals bij stap 3 en let op dat je *Add python.exe to PATH* aanvinkt.
+- **Het venster zegt dat MetaTrader 5 niet verbonden is:** open MetaTrader 5, log in en wacht tot de koersen lopen. Draait MetaTrader als administrator? Start dan `start-theo-view.bat` ook als administrator, of start MetaTrader als normale gebruiker.
+- **Candle-tijden staan een uur of meer ernaast:** zie "Goed om te weten" hieronder (`THEO_TZ`).
+- **Poort bezet:** sluit andere Theo View-vensters en start opnieuw.
+- **Er staat nog DEMO DATA:** MetaTrader is nog niet open of niet ingelogd. Wacht even; Theo View schakelt zelf over.
 
 ## Screener in het kort
 - Knop in de rechterbalk. Kies een periode en of je alleen je Market Watch of **alle symbolen van de broker** wilt zien.
@@ -69,11 +79,6 @@ Theo View haalt zelf **geen** nieuws op. Heb je een kalender die je mag gebruike
   Live updates komen elke seconde (niet tick voor tick).
 - **Afwijkingen:** candles uit MetaTrader kunnen iets afwijken van andere platforms (andere prijsleveranciers, spreads, tijdzone van de dagcandle). Het volume is tick-volume.
 - Getest is vooral met een nagebootste MetaTrader. Controleer de eerste keer of de candles overeenkomen met je eigen MetaTrader-grafiek.
-
-## Problemen?
-- **"Er is geen geschikte Python gevonden":** installeer Python 3.12 (64-bit), zie hierboven.
-- **Venster zegt dat MetaTrader 5 niet verbonden is:** open MetaTrader 5, log in en wacht tot je koersen ziet. Draait MetaTrader als administrator? Start dan dit bestand ook als administrator, of start MetaTrader als normale gebruiker.
-- **Poort bezet:** sluit andere Theo View-vensters.
 
 ## Licentie
 Theo View: [PolyForm Noncommercial 1.0.0](LICENSE). Onderdelen van derden: zie [NOTICE.md](NOTICE.md).

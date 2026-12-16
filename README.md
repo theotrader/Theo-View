@@ -31,18 +31,30 @@ replay, alerts and a live **market screener** – running entirely on your own c
 - No telemetry, no accounts, no analytics. The chart library is included in this repository, so the page loads nothing from
   third-party servers.
 
-## Requirements
-- Windows 10/11, **Python 3.9 – 3.14, 64-bit** (3.12 recommended; python.org) and the **MetaTrader 5** desktop terminal, logged in to your broker.
-- Python packages `MetaTrader5` and `tzdata` (installed automatically by `start-theo-view.bat`).
+## Try it first (no installation)
+Open the **[live demo](https://theotrader.github.io/theo-view/)** in your browser. It runs on synthetic demo data, so it shows the
+charts, drawing tools, indicators and script editor, but not your own MetaTrader prices or the screener.
 
-## Quick start
-1. Install **Python 3.12 (64-bit)** from python.org and tick *Add python.exe to PATH*. Newer versions (3.15+) and 32-bit builds do not work with the `MetaTrader5` package; the start script picks a suitable Python by itself if several are installed.
-2. Download this repository as a ZIP (Code → Download ZIP) and unpack it into **one** folder.
-3. Open MetaTrader 5 and log in.
-4. Double-click **`start-theo-view.bat`**. Your browser opens Theo View. Keep the black window open while you use it.
+## Install with your own MetaTrader 5 (step by step)
+You need: **Windows 10/11**, the **MetaTrader 5** terminal and **Python**. You do **not** need a GitHub account, and you do not have to run `pip`
+or `requirements.txt` yourself: the start script installs what it needs.
 
-Without MetaTrader (or just to try it) you can open `index.html` through any local web server; it then runs on built-in
-synthetic demo data.
+1. **Download.** On this page click the green **Code** button (top right) → **Download ZIP**. No account is needed.
+2. **Unpack.** Open your Downloads folder, right-click the ZIP → **Extract all…** → pick a folder such as Documents. Do not run anything from inside the ZIP, and keep all files together in that one folder.
+3. **Python.** Go to https://www.python.org/downloads/, download **Python 3.12** (*Windows installer (64-bit)*) and start it. **Tick "Add python.exe to PATH" before you click Install Now.**
+   An existing Python 3.9 – 3.14 (64-bit) is fine, no need to replace it. Python 3.15+ and 32-bit versions do not work with the `MetaTrader5` package; if several versions are installed the start script picks a suitable one. Do not use the Microsoft Store version.
+4. **MetaTrader 5.** Install it from your broker or from MetaQuotes and log in. A **demo account** is a safe first choice. Wait until prices are moving, keep the terminal **open** while you use Theo View, and put the symbols you care about in Market Watch (Theo View can also add them for you).
+5. **Start.** Double-click **`start-theo-view.bat`** in the unpacked folder. Windows SmartScreen may warn about the file: click **More info → Run anyway** (the file is plain text you can open in Notepad to read). The first start takes longer because it installs two small packages. Keep the black window open; your browser opens by itself, and if it does not, copy the address shown in the black window into your browser.
+
+### How you know it works
+You see a chart and a watchlist, there is **no "DEMO DATA" label**, prices move while the market is open, and the price matches the one in MetaTrader 5. At the weekend prices stand still; that is normal.
+
+### Problems?
+- **"No suitable Python found":** install Python 3.12 (64-bit) as in step 3, and make sure you ticked *Add python.exe to PATH*.
+- **The window says MetaTrader 5 is not connected:** open MetaTrader 5, log in and wait until prices move. If MetaTrader runs as administrator, start `start-theo-view.bat` as administrator too, or start MetaTrader as a normal user.
+- **Candle times are off by an hour or more:** see "Known limitations" below (`THEO_TZ`).
+- **Port in use:** close other Theo View windows and start again.
+- **It still shows DEMO DATA:** MetaTrader is not open or not logged in yet. Wait a moment; Theo View switches by itself.
 
 ## Pine Script support (subset)
 Theo View contains its **own interpreter**, written from public language documentation. It is *not* TradingView's engine and
