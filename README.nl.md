@@ -1,85 +1,79 @@
-THEO VIEW - NEDERLANDSE UITLEG
-(Engelse uitleg: zie README.md. Gratis voor persoonlijk, niet-commercieel gebruik. Geen financieel advies, zie DISCLAIMER.md.
- Niet verbonden met TradingView, MetaQuotes of een broker.)
+# Theo View
 
-OPTIONEEL: NIEUWSVLAGGEN
-  Theo View haalt zelf GEEN nieuws op. Heb je een kalender die je mag gebruiken, sla die dan op als calendar.json naast server.py
-  (formaat: zie README.md) en de vlaggen verschijnen. Zonder dat bestand is de vlag-knop verborgen.
+**[English](README.md)** · Nederlands · [Live demo (nagemaakte data)](https://theotrader.github.io/theo-view/)
 
-THEO VIEW + METATRADER 5
-========================
+Een onafhankelijke grafiekomgeving voor je browser, met een **alleen-lezen** koppeling naar je eigen **MetaTrader 5**. Candles,
+tekentools, 26 ingebouwde indicatoren, een script-editor, meerdere grafieken naast elkaar, bar replay, alerts en een live
+**screener**. Alles draait op je eigen computer.
 
-Wat is dit?
-  Een klein programma dat op je eigen laptop draait en Theo View koppelt aan je
-  MetaTrader 5. Je ziet dan alle symbolen van je broker  met echte
-  koersen, in de Theo View grafieken. Het is ALLEEN-LEZEN: het kan niet handelen,
-  vraagt nergens om je inloggegevens en praat alleen met je eigen computer
-  (127.0.0.1), niet met het internet of je netwerk.
+> Gratis voor persoonlijk, niet-commercieel gebruik (PolyForm Noncommercial 1.0.0). Geen financieel advies, zie [DISCLAIMER.md](DISCLAIMER.md).
+> Niet verbonden met TradingView, MetaQuotes of een broker.
 
-Eenmalig klaarzetten
-  1. Installeer Python (64-bit) van https://www.python.org/downloads/
-     Vink tijdens de installatie "Add python.exe to PATH" aan.
-     Gebruik niet de Microsoft Store-versie. Kies Python 3.12 (64-bit). Werkt: 3.9 t/m 3.14, 64-bit; Python 3.15 of 32-bit werkt NIET met MetaTrader 5.
-     (Staat er een "python3.exe" in WindowsApps die niets doet? Dat is alleen een
-     snelkoppeling naar de Store; installeer gewoon Python van python.org.)
-  2. Pak deze zip uit in een map, bijvoorbeeld op je bureaublad.
+![Grafiek met indicatoren](chart.png)
 
-Elke keer gebruiken
-  1. Open MetaTrader 5 en zorg dat je bent ingelogd (je ziet koersen lopen).
-  2. Dubbelklik op  start-theo-view.bat
-     De eerste keer installeert hij zelf de benodigde onderdelen (even wachten).
-  3. Je browser opent Theo View. Linksboven in de balk staat "MT5" met de naam van je broker.
-  4. Laat het zwarte venster open zolang je Theo View gebruikt. Sluit het om te stoppen.
+## Wat het doet
+- Candles, bars, lijn, vlak en Heikin Ashi; timeframes M1 t/m MN1 (ook week en maand)
+- Tekentools (trendlijnen, Fibonacci, rechthoeken, long/short-positietool en meer), per symbool bewaard
+- 26 ingebouwde indicatoren en **Trading Sessions**-boxes (Sydney / Tokyo / Londen / New York en hun killzones)
+- **Script Editor** voor een gedocumenteerd deel van de Pine Script v5-syntaxis (alleen indicatoren)
+- Meerdere grafieken, watchlist, prijsalerts met geluid, bar replay, templates
+- **Screener** met periodes van 15 minuten tot 3 maanden: grootste stijgers en dalers in %, winst/verlies bij gelijke marge,
+  en de score *Volatility / margin* met spread-informatie, live ververst
+- Gekoppelde crosshair door alle vensters, aftellen tot sluiting van de candle, symbool zoeken door te typen
+- Bij terugscrollen laadt hij automatisch oudere geschiedenis bij
 
-  Staat MetaTrader 5 nog niet open? Geen probleem: Theo View toont dan demo-data met
-  een melding en schakelt zelf over zodra MetaTrader 5 klaar is.
+![Screener](screener.png)
 
-Wat je krijgt
-  - Alle symbolen van je broker. Zoek in de watchlist (rechts) of typ een symbool bovenin.
-    De watchlist toont standaard je Market Watch. Kies je een symbool dat daar niet in
-    staat, dan voegt MetaTrader 5 het toe aan Market Watch (dat is nodig om data te krijgen).
-  - Per grafiek de laatste 20.000 candles van de gekozen timeframe, daarna live bijgewerkt.
-  - Alles uit de demo werkt ook hier: indicatoren, Script Editor, tekenen, replay, alerts.
+## Veiligheid en privacy
+- De lokale server luistert **alleen op 127.0.0.1** en vraagt een willekeurige sleutel per sessie.
+- **Alleen-lezen**: er worden geen handelsfuncties gebruikt. Er worden geen wachtwoorden of rekeningnummers gevraagd of bewaard.
+- Geen telemetrie, geen accounts, geen analytics. De grafiekbibliotheek zit in deze repo, dus de pagina laadt niets van derden.
 
-Goed om te weten (eerlijk)
-  - Dit is getest met een nagebootste MetaTrader 5, niet met een echte terminal.
-    Controleer de eerste keer of de candles overeenkomen met je MetaTrader-grafiek.
-  - Tijd: MetaTrader geeft candles in "servertijd" van de broker. Het programma gaat uit
-    van UTC+2 in de winter en UTC+3 in de zomer (zoals bij de meeste forexbrokers).
-    Staan de candle-tijden een of meer uren verkeerd? Start dan met een vaste
-    verschuiving: open een opdrachtprompt in deze map en typ
-        set THEO_TZ=+3
-        py server.py
-    (of +2, +1, enz.). In de statusbalk onderin verschijnt een waarschuwing als het
-    programma vermoedt dat de tijd niet klopt.
-  - Er worden maximaal 20.000 candles per grafiek geladen; verder terug scrollen laadt
-    nog niets bij. Live updates komen elke seconde (geen tick-voor-tick).
-  - Candles van MetaTrader kunnen iets afwijken van TradingView (andere liquiditeits-
-    leveranciers, spreads, tijdzone van de dag-candle). Dat is normaal.
-  - Het volume is het tick-volume van MetaTrader.
+## Wat je nodig hebt
+- Windows 10/11, **Python 3.9 t/m 3.14 (64-bit)**, bij voorkeur **3.12**, en de **MetaTrader 5**-terminal, ingelogd bij je broker.
+- Python 3.15 of een 32-bit versie werkt **niet** met het MetaTrader5-pakket. Heb je meerdere versies, dan kiest `start-theo-view.bat` zelf een geschikte.
 
-Problemen?
-  - "Python is niet gevonden": Python installeren, zie boven.
-  - Venster zegt dat MetaTrader 5 niet verbonden is: open MetaTrader 5, log in, wacht tot
-    je koersen ziet. Draait MetaTrader als administrator? Start dan dit bestand ook als
-    administrator, of start MetaTrader gewoon als normale gebruiker.
-  - Poort bezet: sluit andere Theo View vensters.
+## Snel starten
+1. Installeer Python 3.12 (64-bit) van https://www.python.org/downloads/ en vink *Add python.exe to PATH* aan.
+   Gebruik niet de Microsoft Store-versie. (Staat er een `python3.exe` in WindowsApps die niets doet? Dat is alleen een snelkoppeling naar de Store.)
+2. Download deze repo als zip (Code, dan Download ZIP) en pak hem uit in **één lege map**.
+3. Open MetaTrader 5 en log in.
+4. Dubbelklik op **`start-theo-view.bat`**. De eerste keer installeert hij zelf de benodigde onderdelen. Je browser opent Theo View.
+   Laat het zwarte venster open zolang je het gebruikt; sluit het om te stoppen.
 
+Is MetaTrader 5 nog niet open? Dan toont Theo View demo-data en schakelt het zelf over zodra MetaTrader klaar is.
+Zonder MetaTrader kun je de [live demo](https://theotrader.github.io/theo-view/) proberen.
 
-SCREENER
-- Knop in de rechterbalk (lijstje met pijltje). Toont per symbool de verandering over een periode (15 min t/m 3 maanden).
-- "Market Watch only" = alleen symbolen in je Market Watch. "All broker symbols" = alle symbolen van de broker; die worden
-  tijdelijk even geselecteerd om data te lezen en daarna weer teruggezet. Een volledige scan kan een minuut duren.
-- P/L-kolom = winst/verlies van een LONG met de lotgrootte die je invult (standaard 0,01), in de valuta van je account,
-  berekend met de tickwaarde van de broker. Zo zijn symbolen eerlijk vergelijkbaar.
-- Alleen lezen: er worden geen orders of handelsfuncties gebruikt.
+## Screener in het kort
+- Knop in de rechterbalk. Kies een periode en of je alleen je Market Watch of **alle symbolen van de broker** wilt zien.
+  Bij "alle symbolen" worden symbolen tijdelijk geselecteerd om data te lezen en daarna teruggezet; een volledige scan kan een minuut duren.
+- **Zelfde lotgrootte** of **zelfde marge** vergelijken: de geldkolom rekent met de tickwaarde en marge van je broker, in de valuta van je account.
+  Een SHORT is het omgekeerde van een LONG.
+- **Volatility / margin**: |geldbeweging per lot| gedeeld door de marge per lot, ongeacht stijgen of dalen, met "Spread % of move" en een spreadscore van 1 tot 10 (genormaliseerd over de 10 getoonde symbolen).
+- De lijst ververst zichzelf zolang het scherm openstaat. Alleen lezen: er wordt nooit een order geplaatst.
 
-SCREENER: sneller (1 aanroep per symbool) en keuze "Same margin (equal capital)": je vult een marge-bedrag in (bv. 100)
-en elk symbool krijgt zoveel lots als daarvoor nodig is; zo is winst/verlies eerlijk vergelijkbaar. De marge komt van je terminal
-(order_calc_margin: alleen een berekening, er wordt nooit een order geplaatst).
+## Pine Script-ondersteuning (deel)
+Theo View heeft een **eigen interpreter**, geschreven op basis van openbare documentatie. Het is *niet* de engine van TradingView en
+ondersteunt een deel van Pine Script v5, **alleen indicatoren** (geen `strategy()`, geen orders). Niet-ondersteunde onderdelen geven een duidelijke
+foutmelding met het regelnummer; de help in de Script Editor toont wat wel kan. Plak geen scripts van anderen in issues of in de repo tenzij hun licentie dat toestaat.
 
-SCREENER: knop "Volatility / margin" = dezelfde berekening als de VolatilityRanker EA: |geldbeweging per lot| / margin per lot
-(stijgen of dalen maakt niet uit), met "Spread % of move" en een spreadscore 1-10 (genormaliseerd over de 10 getoonde symbolen).
-Kies periode "1 hour" om gelijk te zijn aan de EA (60 minuten).
+## Optioneel: nieuwsvlaggen
+Theo View haalt zelf **geen** nieuws op. Heb je een kalender die je mag gebruiken, sla die dan op als `calendar.json` naast `server.py`
+(formaat: zie [README.md](README.md)) en de vlaggen verschijnen. Zonder dat bestand is de vlagknop verborgen.
 
-SCREENER: live. Zolang het scherm open is ververst de lijst vanzelf (Market Watch ca. elke 6 s, "All broker symbols" ca. elke 40 s).
+## Goed om te weten
+- **Tijd:** MetaTrader geeft candles in servertijd van de broker. Het programma gaat uit van UTC+2 in de winter en UTC+3 in de zomer.
+  Staan de tijden een of meer uren verkeerd? Open een opdrachtprompt in deze map en typ `set THEO_TZ=+3` en daarna `py server.py` (of +2, +1, enz.).
+  Onderin de statusbalk verschijnt een waarschuwing als het programma vermoedt dat de tijd niet klopt.
+- **Candles:** bij het openen worden maximaal 20.000 candles geladen; scroll je naar links, dan laadt hij automatisch oudere geschiedenis bij.
+  Live updates komen elke seconde (niet tick voor tick).
+- **Afwijkingen:** candles uit MetaTrader kunnen iets afwijken van andere platforms (andere prijsleveranciers, spreads, tijdzone van de dagcandle). Het volume is tick-volume.
+- Getest is vooral met een nagebootste MetaTrader. Controleer de eerste keer of de candles overeenkomen met je eigen MetaTrader-grafiek.
+
+## Problemen?
+- **"Er is geen geschikte Python gevonden":** installeer Python 3.12 (64-bit), zie hierboven.
+- **Venster zegt dat MetaTrader 5 niet verbonden is:** open MetaTrader 5, log in en wacht tot je koersen ziet. Draait MetaTrader als administrator? Start dan dit bestand ook als administrator, of start MetaTrader als normale gebruiker.
+- **Poort bezet:** sluit andere Theo View-vensters.
+
+## Licentie
+Theo View: [PolyForm Noncommercial 1.0.0](LICENSE). Onderdelen van derden: zie [NOTICE.md](NOTICE.md).

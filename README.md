@@ -1,5 +1,7 @@
 # Theo View
 
+**English** · [Nederlands](README.nl.md) · [Live demo (synthetic data)](https://theotrader.github.io/theo-view/)
+
 An independent charting workspace for the browser, with a **read-only** connector to your own
 **MetaTrader 5** terminal. Candles, drawing tools, 26 built-in indicators, a Pine Script-style editor, multi-chart layouts, bar
 replay, alerts and a live **market screener** – running entirely on your own computer.
