@@ -19,7 +19,7 @@ Wat is dit?
 Eenmalig klaarzetten
   1. Installeer Python (64-bit) van https://www.python.org/downloads/
      Vink tijdens de installatie "Add python.exe to PATH" aan.
-     Gebruik niet de Microsoft Store-versie. Kies bij voorkeur Python 3.12.
+     Gebruik niet de Microsoft Store-versie. Kies Python 3.12 (64-bit). Werkt: 3.9 t/m 3.14, 64-bit; Python 3.15 of 32-bit werkt NIET met MetaTrader 5.
      (Staat er een "python3.exe" in WindowsApps die niets doet? Dat is alleen een
      snelkoppeling naar de Store; installeer gewoon Python van python.org.)
   2. Pak deze zip uit in een map, bijvoorbeeld op je bureaublad.

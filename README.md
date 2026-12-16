@@ -30,11 +30,11 @@ replay, alerts and a live **market screener** – running entirely on your own c
   third-party servers.
 
 ## Requirements
-- Windows 10/11, **Python 3.9+** (python.org, 64-bit) and the **MetaTrader 5** desktop terminal, logged in to your broker.
+- Windows 10/11, **Python 3.9 – 3.14, 64-bit** (3.12 recommended; python.org) and the **MetaTrader 5** desktop terminal, logged in to your broker.
 - Python packages `MetaTrader5` and `tzdata` (installed automatically by `start-theo-view.bat`).
 
 ## Quick start
-1. Install Python from python.org (tick *Add python.exe to PATH*).
+1. Install **Python 3.12 (64-bit)** from python.org and tick *Add python.exe to PATH*. Newer versions (3.15+) and 32-bit builds do not work with the `MetaTrader5` package; the start script picks a suitable Python by itself if several are installed.
 2. Download this repository as a ZIP (Code → Download ZIP) and unpack it into **one** folder.
 3. Open MetaTrader 5 and log in.
 4. Double-click **`start-theo-view.bat`**. Your browser opens Theo View. Keep the black window open while you use it.
